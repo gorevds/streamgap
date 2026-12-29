@@ -12,7 +12,8 @@ a=Offer(Request("a",2,2),first_steps=1,first_ticks=26)
 b=Offer(Request("b",2,1),first_steps=1,first_ticks=26)
 c=Offer(Request("c",3,3),first_steps=2,first_ticks=60)
 approval=worker.admit([a,b,c])
-assert approval.feasible
+if not approval.feasible:
+    raise RuntimeError(f"Initial admission failed: {approval.reason}")
 print("accepted",approval.summary())
 # No more work can share the first commit without missing a or b.
 saved=worker.snapshot()
@@ -28,7 +29,9 @@ print("remaining",worker.snapshot().first_ticks)
 # 35 ticks remaining for c, then test one more offer.
 worker=DeadlineQueue.restore(pacer,worker.snapshot())
 d=Offer(Request("d",2,1),first_steps=1,first_ticks=32)
-assert worker.admit([d]).feasible
+additional = worker.admit([d])
+if not additional.feasible:
+    raise RuntimeError(f"Additional admission failed: {additional.reason}")
 cmd=worker.prepare()
 worker.commit(cmd,scheduled={"c":3,"d":2},emitted=["c","d"],
               finished=["d"],observed_blocks=7,elapsed_ticks=30)

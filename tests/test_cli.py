@@ -30,6 +30,25 @@ class CliTests(unittest.TestCase):
         self.assertEqual(evaluate(example("explain"))["conflict"]["step"],6)
         self.assertEqual(evaluate(example("timing"))["observed"]["gap_misses"],1)
 
+    def test_queue_examples_with_and_without_assertions(self):
+        # Interpreter optimization must not remove admissions or installations.
+        for module, expected in (
+            ("background", "first token at 35 ticks including four ticks of overhead"),
+            ("commitments", "complete 3 steps 70 ticks"),
+            ("decision_time", "second output deadline met at 49 ticks"),
+        ):
+            with self.subTest(module=module):
+                outputs = []
+                for flags in ([], ["-O"]):
+                    result = subprocess.run(
+                        [sys.executable, "-B", *flags, "-m", "examples." + module],
+                        cwd=BASE, capture_output=True, text=True, timeout=60,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(expected, result.stdout)
+                    outputs.append(result.stdout)
+                self.assertEqual(*outputs)
+
     def test_live_and_sizing(self):
         self.assertEqual(evaluate(example("rank"))["rank_limit"],979)
         self.assertEqual(evaluate(example("capacities"))["ranges"],

@@ -31,6 +31,20 @@ assert [plan.chunk(step) for step in (1, 2, 3)] == [6, 6, 1]
 
 For this example each stream specifies prompt length, enforced output cap and outputs already emitted. Memory is measured in usable token positions, with each request rounded to its own block. The worker charges a token once computed. Check the [admission assumptions](#protect-future-emissions-at-admission) before applying the calculation.
 
+### Run from source in PowerShell
+
+Use a fresh checkout and run these commands from its root. They use the CPU and need only Python. The module form keeps the checkout on the import path for both the main process and the background solver.
+
+```powershell
+python -B -m streamgap examples/explain.json
+python -B -m examples.preflight
+python -B -m examples.background
+python -B -m examples.commitments
+python -B -m unittest discover -s tests
+```
+
+The JSON decision should report a one-block shortfall at step six. In `preflight` the `meets3` column should read `True`, `False`, `True`. The background example reaches the first token at 35 ticks, including four ticks of overhead. The commitments example refuses the rush request and completes three steps in 70 ticks. These ticks are simulated costs.
+
 ## Scope of the results
 
 * Start in observation mode. The controller assumes exact accounting, ordered execution and enforceable output caps. Stop issuing work under a plan if telemetry disagrees.
@@ -50,7 +64,7 @@ For this example each stream specifies prompt length, enforced output cap and ou
 | Verify multiple short deadlines including clock time | `cohort_promises`, `DeadlineQueue.admit_cohort` | `examples/cohort.json` |
 | Price one additional decision before dispatch | `DeadlineQueue.headroom`, `reserve_time` | `examples/decision_time.py` |
 | I need a fixed plan for an ordered queue | `Pacer.batch` | `python3 -m streamgap examples/queue.json` |
-| I can check the worker after every commit | `Controller` | `python3 -B examples/dry_run.py` from an installed wheel |
+| I can check the worker after every commit | `Controller` | `python3 -B -m examples.dry_run` |
 | Count served and unserved offers, with optional retries | `admission_replay` | `examples/admissions.json` |
 | Test distinct first-output deadlines | `promises`, `DeadlineQueue` | `examples/promises.json`, `examples/commitments.py` |
 | Allow bounded work on an unfinished prompt | `preview`, `reclaim_replay` | `examples/preview.json`, `examples/reclaim.json` |
@@ -62,7 +76,7 @@ For this example each stream specifies prompt length, enforced output cap and ou
 | Check a live prefix in token units or blocks | `exposure`, `block_exposure` | `examples/exposure.json`, `examples/blocks.json` |
 | Is the next gap always short enough? | `probe` | `python3 -m streamgap examples/probe.json` |
 
-Run the JSON commands from the repository root. Each accepts the same object on standard input. From source, run the Python example with `PYTHONPATH=. python3 -B examples/dry_run.py` and the tests with `python3 -B -m unittest discover -s tests`.
+Run the JSON commands from the repository root. Each accepts the same object on standard input. From source, run the Python example with `python3 -B -m examples.dry_run` and the tests with `python3 -B -m unittest discover -s tests`.
 
 ## Background admission
 
@@ -96,7 +110,7 @@ Run these examples from this directory. They do not contact a server.
     python3 -B -m streamgap examples/ordered.json
     python3 -B -m streamgap examples/cohort.json
     python3 -B -m streamgap examples/admissions-cohort.json
-    PYTHONPATH=. python3 -B examples/decision_time.py
+    python3 -B -m examples.decision_time
 
 For the three long prompts the latest start vector is (371, 848, 862). With `earliest=true` it becomes (6, 289, 689). Both meet the specified deadlines. The first schedule holds work back, while the second uses additional searches to prioritize earlier clients. Neither objective maximizes the number of future arrivals served.
 
@@ -140,7 +154,7 @@ Use a frozen plan when a gateway offers hard first-output deadlines. All times a
 * Report measured complete-step time with `elapsed_ticks`. Omitting it consumes the full projected time. Keep the same units, clock and global gap limits on `DeadlineQueue.restore` and separately reconcile the physical worker. `DeadlineState` records remaining first deadlines and the request-specific gap limits. Account for any downtime before resuming. `BudgetShortfall` on restore leaves the state uncertified. Never assume a checkpoint resets the deadlines.
 * `promises(pacer,active,waiting,first_steps=...,first_ticks=...)` gives a stateless test. `None` entries leave the respective deadline open. On success remove `initial_drop` once, then apply `chunks(t)` to the original queue, including after any early termination. Do not mix this schedule with the rolling controller. `examples/promises.json` shows a case where moving one job back a step allows the following job to meet its deadline. Removing the second deadline advances the first job and delays its successor by 8,192 steps.
 
-The search covers full caps and every earlier stop. Each node extends one candidate vector by one first step. It can take exponential time. The default 10,000 nodes limit is a search bound, with no latency guarantee. Calendar construction, memory checks and pruning take additional work even with a small limit. Use a small admission batch, a measured time envelope or an offline gateway with its own deadline handling. The arrival-to-first target must still cover this work. Run `PYTHONPATH=. python3 -B examples/commitments.py` for one complete fake-worker exchange.
+The search covers full caps and every earlier stop. Each node extends one candidate vector by one first step. It can take exponential time. The default 10,000 nodes limit is a search bound, with no latency guarantee. Calendar construction, memory checks and pruning take additional work even with a small limit. Use a small admission batch, a measured time envelope or an offline gateway with its own deadline handling. The arrival-to-first target must still cover this work. Run `python3 -B -m examples.commitments` for one complete fake-worker exchange.
 
 ### Evaluate deferred offers
 
@@ -198,7 +212,7 @@ The worker must serve a decoder in one slot or use the largest available chunk o
 | `False` | An allowed continuation misses it | Replay the supplied `lengths` and compare the affected stream |
 | `None` or JSON `null` | The computation budget ended with an open interval | Keep the outcome unresolved or repeat with a larger search budget |
 
-Run `PYTHONPATH=. python3 -B examples/preflight.py` to compare three configurations. For this prefix the worst pauses with 516 blocks and 8196 slots, 517 blocks and 8196 slots, and 517 blocks and 8197 slots are 3, 4098 and 3. A changed allocation can cause one additional token of reconstruction later. A one-block increase is therefore worth a new check, including the slot budget. The example checks all three configurations using the same ordered prefix. The probe at deadline 3 already detects the violation without waiting 4098 steps.
+Run `python3 -B -m examples.preflight` to compare three configurations. For this prefix the worst pauses with 516 blocks and 8196 slots, 517 blocks and 8196 slots, and 517 blocks and 8197 slots are 3, 4098 and 3. A changed allocation can cause one additional token of reconstruction later. A one-block increase is therefore worth a new check, including the slot budget. The example checks all three configurations using the same ordered prefix. The probe at deadline 3 already detects the violation without waiting 4098 steps.
 
 ## Size a token-level worker
 

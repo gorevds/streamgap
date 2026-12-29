@@ -4,7 +4,9 @@ from streamgap import BudgetShortfall,Clock,DeadlineQueue,Guard,Offer,Pacer,Requ
 q=DeadlineQueue(Pacer(Guard(100,4,4),Clock(10,4,1,1),50))
 a=Offer(Request("a",2,3),first_steps=1,first_ticks=45)
 b=Offer(Request("b",3,3),first_steps=2,first_ticks=49)
-assert q.admit([a,b],min_headroom=5).feasible
+approval = q.admit([a, b], min_headroom=5)
+if not approval.feasible:
+    raise RuntimeError(f"Admission failed: {approval.reason}")
 cmd=q.prepare()
 room=q.headroom(cmd)
 print("first commit",cmd.ticks,"extra ticks",room.limit,"client",room.first_key)
@@ -12,7 +14,8 @@ assert room.limit==5
 try:
     q.reserve_time(cmd,6)
 except BudgetShortfall:
-    assert cmd is q.prepare()
+    if cmd is not q.prepare():
+        raise RuntimeError("Refusing the charge changed the pending dispatch")
 else:
     raise AssertionError("an unsafe charge was accepted")
 cmd=q.reserve_time(cmd,5)
