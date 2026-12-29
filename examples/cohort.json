@@ -1,0 +1,16 @@
+{
+  "mode": "cohort",
+  "guard": {"memory": 16384, "slots": 512, "sequences": 64, "block": 16, "lag": 1},
+  "clock": {"fixed": 100000, "prefill": 400, "context": 5},
+  "gap_ticks": 200000,
+  "active": [],
+  "waiting": [
+    {"prompt": 3400, "limit": 2048},
+    {"prompt": 5900, "limit": 2048},
+    {"prompt": 1900, "limit": 2048}
+  ],
+  "prefilled": 512,
+  "first_ticks": [99700000, 99800000, 99900000],
+  "earliest": true,
+  "steps": [1, 2, 6]
+}

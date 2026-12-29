@@ -1,0 +1,11 @@
+{
+  "mode": "promises",
+  "guard": {"memory": 32784, "slots": 16384, "sequences": 3, "block": 16, "lag": 1},
+  "active": [{"prompt": 1, "limit": 8192, "emitted": 2}],
+  "waiting": [
+    {"prompt": 16384, "limit": 8193},
+    {"prompt": 16382, "limit": 1}
+  ],
+  "prefilled": 1, "first_steps": [null, 2], "max_nodes": 3,
+  "steps": [1, 2]
+}

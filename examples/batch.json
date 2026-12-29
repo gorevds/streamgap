@@ -1,0 +1,5 @@
+{
+  "guard":{"memory":16384,"slots":512,"sequences":256,"block":16,"lag":1},
+  "active":[{"prompt":768,"limit":512,"emitted":200}],
+  "waiting":[{"prompt":240,"limit":512},{"prompt":700,"limit":512},{"prompt":20,"limit":128}]
+}

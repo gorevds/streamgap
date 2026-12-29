@@ -1,0 +1,12 @@
+{
+  "mode": "replay", "policy": "reclaim",
+  "guard": {"memory": 128, "slots": 65, "sequences": 4, "block": 16, "lag": 1},
+  "arrivals": [
+    {"at": 0, "prompt": 15, "limit": 37, "outputs": 37},
+    {"at": 0, "prompt": 13, "limit": 37, "outputs": 37},
+    {"at": 0, "prompt": 16, "limit": 3, "outputs": 2},
+    {"at": 1, "prompt": 64, "limit": 2, "outputs": 2}
+  ],
+  "discard_limit": 1, "gap_ticks": 1,
+  "evaluate": {"gap_ticks": 1, "first_ticks": 3}, "details": true
+}

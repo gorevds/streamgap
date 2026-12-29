@@ -1,0 +1,11 @@
+{
+  "mode": "exposure",
+  "guard": {"memory": 8240, "block": 16, "lag": 1, "slots": 8237, "sequences": 5},
+  "prefix": [
+    {"prompt": 16, "limit": 3, "emitted": 1},
+    {"prompt": 16, "limit": 3, "emitted": 1},
+    {"prompt": 4094, "limit": 4100, "emitted": 1},
+    {"prompt": 4095, "limit": 4100, "emitted": 1},
+    {"prompt": 16, "limit": 2, "emitted": 1}
+  ]
+}

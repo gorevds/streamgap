@@ -1,0 +1,7 @@
+{
+  "mode": "memory_ranges",
+  "rank": 1024,
+  "output_cap": 2048,
+  "slots": 1024,
+  "target_steps": 625000
+}

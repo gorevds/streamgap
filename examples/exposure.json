@@ -1,0 +1,12 @@
+{
+  "mode": "exposure",
+  "memory": 521,
+  "slots": 516,
+  "prefix": [
+    {"prompt": 2, "limit": 3, "emitted": 1},
+    {"prompt": 1, "limit": 3, "emitted": 1},
+    {"prompt": 256, "limit": 262, "emitted": 1},
+    {"prompt": 256, "limit": 262, "emitted": 1},
+    {"prompt": 1, "limit": 2, "emitted": 1}
+  ]
+}

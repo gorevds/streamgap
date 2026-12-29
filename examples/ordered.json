@@ -1,0 +1,12 @@
+{
+  "mode": "ordered",
+  "guard": {"memory": 26, "slots": 4, "sequences": 4, "block": 1, "lag": 1},
+  "active": [{"prompt": 1, "limit": 7, "emitted": 1}],
+  "waiting": [
+    {"prompt": 1, "limit": 12},
+    {"prompt": 1, "limit": 12},
+    {"prompt": 1, "limit": 12}
+  ],
+  "last_step": 6,
+  "steps": [1, 6]
+}

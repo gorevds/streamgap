@@ -1,0 +1,13 @@
+{
+  "mode": "probe",
+  "guard": {"memory": 8256, "block": 16, "lag": 1, "slots": 8196, "sequences": 5},
+  "target_steps": 3,
+  "max_cells": 4096,
+  "prefix": [
+    {"prompt": 15, "limit": 4, "emitted": 2},
+    {"prompt": 15, "limit": 4098, "emitted": 2},
+    {"prompt": 12, "limit": 4098, "emitted": 2},
+    {"prompt": 8191, "limit": 34, "emitted": 1},
+    {"prompt": 1, "limit": 2, "emitted": 1}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "mode": "fit",
+  "candidates": [{"fixed":1},{"fixed":1,"prefill":2,"context":1}],
+  "training": [
+    {"prefill":1,"context":0,"decoders":0,"elapsed":3},
+    {"prefill":2,"context":3,"decoders":1,"elapsed":8},
+    {"prefill":0,"context":5,"decoders":1,"elapsed":6}
+  ],
+  "samples": [
+    {"prefill":3,"context":0,"decoders":0,"elapsed":9},
+    {"prefill":1,"context":3,"decoders":1,"elapsed":10},
+    {"prefill":0,"context":7,"decoders":1,"elapsed":8}
+  ],
+  "gap_ticks":9
+}

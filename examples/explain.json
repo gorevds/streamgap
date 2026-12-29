@@ -1,0 +1,6 @@
+{
+  "mode": "explain",
+  "guard": {"memory":64,"slots":8,"sequences":3,"block":16,"lag":1},
+  "active": [{"prompt":27,"limit":7,"emitted":1},{"prompt":1,"limit":3,"emitted":1}],
+  "candidate": {"prompt":13,"limit":5}
+}

@@ -1,0 +1,12 @@
+{
+  "mode": "plan",
+  "guard":{"memory":64,"slots":4,"sequences":4,"block":16,"lag":1},
+  "active":[
+    {"prompt":1,"limit":16,"emitted":1},
+    {"prompt":2,"limit":63,"emitted":1},
+    {"prompt":1,"limit":15,"emitted":1}
+  ],
+  "candidate":{"prompt":16,"limit":16},
+  "steps":[1,2,14,15],
+  "changes":[{"step":1,"available":0},{"step":2,"available":0}]
+}
